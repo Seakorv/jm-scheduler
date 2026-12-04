@@ -55,10 +55,12 @@ test-frontend:
 
 # Regenerate the frontend's TypeScript API types from the Rust types (ts-rs).
 # Deletes the folder first, so types removed in Rust don't leave stale files behind.
+# Also writes generated/index.ts which re-exports every type.
 [working-directory: 'backend']
 types:
     rm -rf ../frontend/src/model/generated
     cargo test export_bindings
+    for f in ../frontend/src/model/generated/*.ts; do n=$(basename "$f" .ts); [ "$n" = index ] || echo "export type * from \"./$n\";"; done > ../frontend/src/model/generated/index.ts
 
 # Backend (bacon, auto-restart) and frontend (Vite) together, output labelled per process.
 # Ctrl+C is the normal way to stop this, so `[continue]` tells just not to treat it as a failure.
