@@ -51,6 +51,22 @@ describe("router", () => {
     ).toHaveLength(1);
   });
 
+  it("unknown path shows the 404 page inside the layout", async () => {
+    renderAt("/no-such-page");
+
+    expect(
+      await screen.findByRole("heading", { name: fi.notFound.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: fi.app.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen
+        .getAllByRole("link")
+        .filter((link) => link.getAttribute("aria-current") === "page"),
+    ).toHaveLength(0);
+  });
+
   it("clicking a tab navigates to it", async () => {
     const user = userEvent.setup();
     const router = renderAt("/event");

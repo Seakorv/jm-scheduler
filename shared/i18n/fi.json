@@ -5,10 +5,33 @@
   "nav": {
     "map": "Kartta",
     "lines": "Linjat",
-    "bars": "Baarit"
+    "bars": "Baarit",
+    "event": "Tapahtuma",
+    "travel": "Matka-ajat",
+    "export": "Ulostus"
   },
   "common": {
     "test": "Testi",
     "asd": "prööttek"
+  },
+  "event": {
+    "title": "Tapahtuma"
+  },
+  "export": {
+    "title": "Ulostus"
+  },
+  "bars": {
+    "title": "Baarit",
+    "barTitle": "Baari {{id}}"
+  },
+  "lines": {
+    "title": "Linjat",
+    "lineTitle": "Linja {{id}}"
+  },
+  "travel": {
+    "title": "Matka-ajat"
+  },
+  "notFound": {
+    "title": "Tämä on tyhjä sivu :-)"
   }
 }

@@ -17,7 +17,7 @@ export function Layout() {
   return (
     <div className={styles.layout}>
       <header className={styles.header}>
-        <h1>{t("app.title")}</h1>
+        <h1 className={styles.title}>{t("app.title")}</h1>
         <nav className={styles.nav}>
           {tabs.map((tab) => (
             <NavLink
