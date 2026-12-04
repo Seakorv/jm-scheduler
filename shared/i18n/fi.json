@@ -6,5 +6,9 @@
     "map": "Kartta",
     "lines": "Linjat",
     "bars": "Baarit"
+  },
+  "common": {
+    "test": "Testi",
+    "asd": "prööttek"
   }
 }
