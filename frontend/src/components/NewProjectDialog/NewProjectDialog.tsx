@@ -7,11 +7,12 @@ import { useProjectStore } from "../../store/projectStore";
 import { useNavigate } from "react-router";
 import { newProject } from "../../api";
 import { useMutation } from "@tanstack/react-query";
+import { defaultEventDate } from "../../utils/eventDate";
 
 export function NewProjectDialog() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const [eventDate, setEventDate] = useState("");
+  const [eventDate, setEventDate] = useState(defaultEventDate());
 
   const { t } = useTranslation();
 
@@ -35,7 +36,7 @@ export function NewProjectDialog() {
     setOpen(nextOpen);
     if (!nextOpen) {
       setName("");
-      setEventDate("");
+      setEventDate(defaultEventDate());
       mutation.reset();
     }
   }
