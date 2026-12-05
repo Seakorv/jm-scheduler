@@ -13,6 +13,8 @@
     "prepare": "cd .. && husky frontend/.husky"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.108.4",
+    "@tanstack/react-query-devtools": "^5.108.4",
     "clsx": "^2.1.1",
     "i18next": "^27.1.1",
     "immer": "^11.2.13",

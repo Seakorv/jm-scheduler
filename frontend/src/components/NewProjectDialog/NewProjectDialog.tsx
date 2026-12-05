@@ -6,36 +6,29 @@ import styles from "./NewProjectDialog.module.css";
 import { useProjectStore } from "../../store/projectStore";
 import { useNavigate } from "react-router";
 import { newProject } from "../../api";
+import { useMutation } from "@tanstack/react-query";
 
 export function NewProjectDialog() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [eventDate, setEventDate] = useState("");
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const { t } = useTranslation();
 
   const setProject = useProjectStore((s) => s.setProject);
   const navigate = useNavigate();
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setPending(true);
-    setError(null);
-
-    try {
-      const project = await newProject({ name, eventDate });
+  const mutation = useMutation({
+    mutationFn: newProject,
+    onSuccess: async (project) => {
       setProject(project);
       handleOpenChange(false);
       await navigate("/event");
-    } catch (err) {
-      if (err instanceof Error) {
-        setError(err.message);
-      }
-    } finally {
-      setPending(false);
-    }
+    },
+  });
+
+  function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    mutation.mutate({ name, eventDate });
   }
 
   function handleOpenChange(nextOpen: boolean) {
@@ -43,7 +36,7 @@ export function NewProjectDialog() {
     if (!nextOpen) {
       setName("");
       setEventDate("");
-      setError(null);
+      mutation.reset();
     }
   }
 
@@ -59,7 +52,7 @@ export function NewProjectDialog() {
             {t("newProject.title")}
           </Dialog.Title>
 
-          <form className={styles.form} onSubmit={(e) => void handleSubmit(e)}>
+          <form className={styles.form} onSubmit={handleSubmit}>
             <label className={styles.field}>
               {t("newProject.name")}
               <input
@@ -78,12 +71,14 @@ export function NewProjectDialog() {
                 required
               />
             </label>
-            {error && <p className={styles.error}>{error}</p>}
+            {mutation.error && (
+              <p className={styles.error}>{mutation.error.message}</p>
+            )}
             <div className={styles.actions}>
               <Dialog.Close asChild>
                 <Button type="button">{t("newProject.cancel")}</Button>
               </Dialog.Close>
-              <Button type="submit" disabled={pending}>
+              <Button type="submit" disabled={mutation.isPending}>
                 {t("newProject.create")}
               </Button>
             </div>
