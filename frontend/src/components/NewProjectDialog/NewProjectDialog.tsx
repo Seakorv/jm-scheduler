@@ -12,7 +12,7 @@ import { defaultEventDate } from "../../utils/eventDate";
 export function NewProjectDialog() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
-  const [eventDate, setEventDate] = useState(defaultEventDate());
+  const [eventDate, setEventDate] = useState(defaultEventDate);
 
   const { t } = useTranslation();
 
