@@ -33,5 +33,13 @@
   },
   "notFound": {
     "title": "Tämä on tyhjä sivu :-)"
+  },
+  "newProject": {
+    "open": "Uusi Projekti",
+    "title": "Uusi Projekti",
+    "name": "Projektin nimi",
+    "date": "Päiväys",
+    "cancel": "Peruuta",
+    "create": "Lähetä"
   }
 }

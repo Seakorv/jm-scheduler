@@ -94,3 +94,65 @@ async fn get_on_a_post_route_is_not_allowed() {
 
     assert_eq!(response.status(), StatusCode::METHOD_NOT_ALLOWED);
 }
+
+#[tokio::test]
+async fn new_project_comes_with_rust_defaults() {
+    let request = post(
+        "/api/project/new",
+        r#"{ "name": "Testi", "eventDate": "2026-05-23" }"#,
+    );
+
+    let (status, body) = send(request).await;
+
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["name"], "Testi");
+    assert_eq!(body["eventDate"], "2026-05-23");
+    assert_eq!(body["settings"]["lineDuration"], 300);
+    assert_eq!(body["locations"].as_array().unwrap().len(), 2);
+}
+
+#[tokio::test]
+async fn new_project_passes_validation() {
+    let request = post(
+        "/api/project/new",
+        r#"{ "name": "Testi", "eventDate": "2026-05-23" }"#,
+    );
+    let (_, project) = send(request).await;
+
+    let (status, _) = send(post("/api/project/validate", project.to_string())).await;
+
+    assert_eq!(status, StatusCode::OK);
+}
+
+#[tokio::test]
+async fn new_project_with_blank_name_is_bad_request() {
+    let request = post(
+        "/api/project/new",
+        r#"{ "name": "   ", "eventDate": "2026-05-23" }"#,
+    );
+
+    let (status, body) = send(request).await;
+
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(body["code"], "badRequest");
+}
+
+#[tokio::test]
+async fn new_project_with_invalid_date_is_bad_request() {
+    let request = post(
+        "/api/project/new",
+        r#"{ "name": "Testi", "eventDate": "2026-13-40" }"#,
+    );
+
+    let (status, body) = send(request).await;
+
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(body["code"], "badRequest");
+}
+
+#[tokio::test]
+async fn new_project_without_date_is_bad_request() {
+    let (status, _) = send(post("/api/project/new", r#"{ "name": "Testi" }"#)).await;
+
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+}

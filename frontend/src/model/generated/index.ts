@@ -19,6 +19,7 @@ export type * from "./Location";
 export type * from "./LocationId";
 export type * from "./LocationKind";
 export type * from "./Minutes";
+export type * from "./NewProjectRequest";
 export type * from "./Project";
 export type * from "./Segment";
 export type * from "./Settings";

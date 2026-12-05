@@ -14,4 +14,5 @@ pub fn router() -> Router {
         .route("/api/check-edit", post(schedule::check_edit_handler))
         .route("/api/candidates", post(schedule::candidates_handler))
         .route("/api/project/validate", post(project::validate_handler))
+        .route("/api/project/new", post(project::new_handler))
 }

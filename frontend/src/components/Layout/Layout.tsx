@@ -2,6 +2,7 @@ import { NavLink, Outlet } from "react-router";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 import styles from "./Layout.module.css";
+import { NewProjectDialog } from "../NewProjectDialog/NewProjectDialog";
 
 const tabs = [
   { to: "/lines", label: "nav.lines" },
@@ -31,6 +32,7 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
+        <NewProjectDialog />
       </header>
       <main className={styles.main}>
         <Outlet />
