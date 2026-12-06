@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 import styles from "./Layout.module.css";
 import { NewProjectDialog } from "../NewProjectDialog/NewProjectDialog";
+import { ViolationBadge } from "../ViolationBadge/ViolationBadge";
 
 const tabs = [
   { to: "/lines", label: "nav.lines" },
@@ -32,6 +33,7 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
+        <ViolationBadge />
         <NewProjectDialog />
       </header>
       <main className={styles.main}>

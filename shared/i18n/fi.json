@@ -41,5 +41,14 @@
     "date": "Päiväys",
     "cancel": "Peruuta",
     "create": "Lähetä"
+  },
+  "violationBadge": {
+    "block_one": "{{count}} esto",
+    "block_other": "{{count}} estoa",
+    "warning_one": "{{count}} varoitus",
+    "warning_other": "{{count}} varoitusta",
+    "slight_one": "{{count}} huomautus",
+    "slight_other": "{{count}} huomautusta",
+    "none": "Ei ongelmia"
   }
 }
