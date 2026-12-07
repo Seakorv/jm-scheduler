@@ -5,6 +5,7 @@ import styles from "./Layout.module.css";
 import { NewProjectDialog } from "../NewProjectDialog/NewProjectDialog";
 import { ViolationBadge } from "../ViolationBadge/ViolationBadge";
 import { SaveButton } from "../SaveButton/SaveButton";
+import { OpenButton } from "../OpenButton/OpenButton";
 
 const tabs = [
   { to: "/lines", label: "nav.lines" },
@@ -37,6 +38,7 @@ export function Layout() {
         <ViolationBadge />
         <NewProjectDialog />
         <SaveButton />
+        <OpenButton />
       </header>
       <main className={styles.main}>
         <Outlet />

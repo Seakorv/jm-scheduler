@@ -15,7 +15,6 @@ export function NewProjectDialog() {
   const [eventDate, setEventDate] = useState(defaultEventDate);
 
   const { t } = useTranslation();
-
   const setProject = useProjectStore((s) => s.setProject);
   const navigate = useNavigate();
   const mutation = useMutation({

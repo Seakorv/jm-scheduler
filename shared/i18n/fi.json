@@ -53,6 +53,10 @@
   },
   "save": {
     "save": "Tallenna",
-    "description": "Jyväsmetron aikataulut"
+    "description": "Tallenna Jyväsmetron aikataulut"
+  },
+  "open": {
+    "open": "Avaa",
+    "description": "Lataa Jyväsmetron aikataulut"
   }
 }

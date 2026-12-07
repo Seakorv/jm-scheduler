@@ -14,15 +14,15 @@ export class ApiError extends Error {
   }
 }
 
-async function post<T>(
+async function postText<T>(
   url: string,
-  body: unknown,
+  body: string,
   signal?: AbortSignal,
 ): Promise<T> {
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body,
     signal,
   });
   if (!res.ok) {
@@ -30,6 +30,14 @@ async function post<T>(
     throw new ApiError(error.code, error.message);
   }
   return (await res.json()) as T;
+}
+
+async function post<T>(
+  url: string,
+  body: unknown,
+  signal?: AbortSignal,
+): Promise<T> {
+  return postText<T>(url, JSON.stringify(body), signal);
 }
 
 export function newProject(request: NewProjectRequest): Promise<Project> {
@@ -41,4 +49,8 @@ export function evaluate(
   signal?: AbortSignal,
 ): Promise<Evaluation> {
   return post<Evaluation>("/api/evaluate", project, signal);
+}
+
+export function validateProject(text: string): Promise<Project> {
+  return postText<Project>("/api/project/validate", text);
 }
