@@ -4,6 +4,7 @@ import clsx from "clsx";
 import styles from "./Layout.module.css";
 import { NewProjectDialog } from "../NewProjectDialog/NewProjectDialog";
 import { ViolationBadge } from "../ViolationBadge/ViolationBadge";
+import { SaveButton } from "../SaveButton/SaveButton";
 
 const tabs = [
   { to: "/lines", label: "nav.lines" },
@@ -35,6 +36,7 @@ export function Layout() {
         </nav>
         <ViolationBadge />
         <NewProjectDialog />
+        <SaveButton />
       </header>
       <main className={styles.main}>
         <Outlet />

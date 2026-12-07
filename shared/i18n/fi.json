@@ -50,5 +50,9 @@
     "slight_one": "{{count}} huomautus",
     "slight_other": "{{count}} huomautusta",
     "none": "Ei ongelmia"
+  },
+  "save": {
+    "save": "Tallenna",
+    "description": "Jyväsmetron aikataulut"
   }
 }
