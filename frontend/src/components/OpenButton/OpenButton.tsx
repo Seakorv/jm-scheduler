@@ -5,11 +5,14 @@ import { validateProject } from "../../api";
 import { useMutation } from "@tanstack/react-query";
 import { useProjectStore } from "../../store/projectStore";
 import { useNavigate } from "react-router";
+import { useToastStore } from "../../store/toastStore";
+import { errorMessageKey } from "../../utils/errorMessage";
 
 export function OpenButton() {
   const { t } = useTranslation();
   const setProject = useProjectStore((s) => s.setProject);
   const navigate = useNavigate();
+  const showToast = useToastStore((s) => s.showToast);
 
   const mutation = useMutation({
     mutationFn: validateProject,
@@ -17,7 +20,7 @@ export function OpenButton() {
       setProject(project);
       await navigate("/event");
     },
-    onError: (error) => console.error(error),
+    onError: (error) => showToast(t(errorMessageKey(error))),
   });
 
   const handleClick = async () => {
@@ -31,7 +34,7 @@ export function OpenButton() {
       });
     } catch (error) {
       if (!(error instanceof DOMException && error.name === "AbortError")) {
-        console.error(error);
+        showToast(t(errorMessageKey(error)));
       }
       return;
     }

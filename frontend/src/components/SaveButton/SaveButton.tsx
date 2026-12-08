@@ -3,10 +3,13 @@ import { useProjectStore } from "../../store/projectStore";
 import { Button } from "../Button/Button";
 import { fileSave } from "browser-fs-access";
 import { projectFileName } from "../../utils/fileName";
+import { useToastStore } from "../../store/toastStore";
+import { errorMessageKey } from "../../utils/errorMessage";
 
 export function SaveButton() {
   const { t } = useTranslation();
   const project = useProjectStore((s) => s.project);
+  const showToast = useToastStore((s) => s.showToast);
 
   const handleClick = async () => {
     if (project != null) {
@@ -23,7 +26,7 @@ export function SaveButton() {
         if (error instanceof DOMException && error.name === "AbortError") {
           return;
         } else {
-          console.error(error);
+          showToast(t(errorMessageKey(error)));
         }
       }
     }

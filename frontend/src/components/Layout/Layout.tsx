@@ -6,6 +6,7 @@ import { NewProjectDialog } from "../NewProjectDialog/NewProjectDialog";
 import { ViolationBadge } from "../ViolationBadge/ViolationBadge";
 import { SaveButton } from "../SaveButton/SaveButton";
 import { OpenButton } from "../OpenButton/OpenButton";
+import { Toaster } from "../Toaster/Toaster";
 
 const tabs = [
   { to: "/lines", label: "nav.lines" },
@@ -43,6 +44,7 @@ export function Layout() {
       <main className={styles.main}>
         <Outlet />
       </main>
+      <Toaster />
     </div>
   );
 }
