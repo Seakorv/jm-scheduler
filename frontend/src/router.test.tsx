@@ -1,24 +1,9 @@
 // Claude generated tests
 import fi from "@shared/i18n/fi.json";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { createMemoryRouter } from "react-router";
-import { RouterProvider } from "react-router/dom";
 import { describe, expect, it } from "vitest";
-import { routes } from "./router";
-
-function renderAt(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] });
-  // A fresh client per test, so no cached data leaks between tests.
-  const queryClient = new QueryClient();
-  render(
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>,
-  );
-  return router;
-}
+import { renderAt } from "./test/renderApp";
 
 describe("router", () => {
   it("redirects / to /event", async () => {
