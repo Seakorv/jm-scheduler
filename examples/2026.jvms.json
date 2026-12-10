@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "Jyväsmetro 2026",
-  "eventDate": "2026-05-23",
+  "eventDate": "2026-04-23",
   "settings": {
     "lineDuration": 300,
     "stopsPerLine": 5,
