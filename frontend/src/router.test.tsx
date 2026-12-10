@@ -12,10 +12,10 @@ describe("router", () => {
     await waitFor(() => {
       expect(router.state.location.pathname).toBe("/event");
     });
-    expect(screen.getByRole("link", { name: fi.nav.event })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    // The location updates before React re-renders, so wait for the link too.
+    expect(
+      await screen.findByRole("link", { name: fi.nav.event }),
+    ).toHaveAttribute("aria-current", "page");
   });
 
   it.each([
