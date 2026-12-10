@@ -15,7 +15,9 @@
     "asd": "prööttek"
   },
   "event": {
-    "title": "Tapahtuma"
+    "title": "Tapahtuma",
+    "noProject": "Luo uusi projekti tai avaa tiedosto",
+    "date": "Päivämäärä: {{date}}"
   },
   "export": {
     "title": "Ulostus"
