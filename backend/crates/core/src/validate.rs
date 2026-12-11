@@ -120,6 +120,16 @@ fn check_settings(project: &Project, issues: &mut Vec<ValidationIssue>) {
             "minimum stay is longer than maximum stay",
         )));
     }
+    if project.settings.line_duration.amount() == 0 {
+        issues.push(ValidationIssue::Field(String::from(
+            "line duration is zero",
+        )));
+    }
+    if project.settings.stops_per_line == 0 {
+        issues.push(ValidationIssue::Field(String::from(
+            "stops per line is zero",
+        )));
+    }
 }
 
 fn check_duplicates(project: &Project, issues: &mut Vec<ValidationIssue>) {
@@ -359,6 +369,23 @@ mod tests {
     fn blank_area_name() {
         let mut project = valid_project();
         project.areas[0].name = String::new();
+
+        assert!(has_field_issue(&project));
+    }
+
+    // Claude generated tests (7.1)
+    #[test]
+    fn zero_line_duration() {
+        let mut project = valid_project();
+        project.settings.line_duration = Minutes::new(0);
+
+        assert!(has_field_issue(&project));
+    }
+
+    #[test]
+    fn zero_stops_per_line() {
+        let mut project = valid_project();
+        project.settings.stops_per_line = 0;
 
         assert!(has_field_issue(&project));
     }

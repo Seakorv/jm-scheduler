@@ -17,7 +17,13 @@
   "event": {
     "title": "Tapahtuma",
     "noProject": "Luo uusi projekti tai avaa tiedosto",
-    "date": "Päivämäärä: {{date}}"
+    "date": "Päivämäärä: {{date}}",
+    "settings": {
+      "name": "Projektin nimi:",
+      "lineDuration": "Linjan kesto:",
+      "stopsPerLine": "Pysäkkejä linjalla:",
+      "save": "Tallenna"
+    }
   },
   "export": {
     "title": "Ulostus"
@@ -70,5 +76,10 @@
     "unsupportedVersion": "Tiedosto on tehty uudemmalla sovelluksen versiolla",
     "payloadTooLarge": "Tiedosto on liian suuri",
     "unknown": "Korjaa paskas @Seakorv"
+  },
+  "validation": {
+    "required": "Pakollinen kenttä",
+    "wholeNumber": "Anna kokonaisluku",
+    "atLeastOne": "Pitää olla vähintään yksi"
   }
 }

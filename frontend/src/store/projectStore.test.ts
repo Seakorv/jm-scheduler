@@ -52,6 +52,11 @@ describe("projectStore", () => {
   it("actions do nothing without a project", () => {
     useProjectStore.getState().setName("Uusi nimi");
     useProjectStore.getState().setLineDuration(240);
+    useProjectStore.getState().updateEventSettings({
+      name: "Uusi nimi",
+      lineDuration: 240,
+      stopsPerLine: 4,
+    });
 
     expect(useProjectStore.getState().project).toBeNull();
   });
@@ -81,5 +86,41 @@ describe("projectStore", () => {
     expect(before.settings.lineDuration).toBe(300);
     expect(after.settings.barThresholds).toBe(before.settings.barThresholds);
     expect(after.locations).toBe(before.locations);
+  });
+
+  it("updateEventSettings changes the name, line duration and stops per line", () => {
+    useProjectStore.getState().setProject(exampleProject());
+
+    useProjectStore.getState().updateEventSettings({
+      name: "Uusi nimi",
+      lineDuration: 240,
+      stopsPerLine: 4,
+    });
+
+    const project = currentProject();
+    expect(project.name).toBe("Uusi nimi");
+    expect(project.settings.lineDuration).toBe(240);
+    expect(project.settings.stopsPerLine).toBe(4);
+  });
+
+  it("updateEventSettings leaves the other settings and the old project unchanged", () => {
+    useProjectStore.getState().setProject(exampleProject());
+    const before = currentProject();
+
+    useProjectStore.getState().updateEventSettings({
+      name: "Uusi nimi",
+      lineDuration: 240,
+      stopsPerLine: 4,
+    });
+    const after = currentProject();
+
+    expect(after.settings).toEqual({
+      ...before.settings,
+      lineDuration: 240,
+      stopsPerLine: 4,
+    });
+    expect(before.name).not.toBe("Uusi nimi");
+    expect(before.settings.lineDuration).toBe(300);
+    expect(after.lines).toBe(before.lines);
   });
 });

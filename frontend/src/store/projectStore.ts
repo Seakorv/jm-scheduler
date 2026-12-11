@@ -7,6 +7,13 @@ type ProjectState = {
   setProject: (project: Project) => void;
   setName: (name: string) => void;
   setLineDuration: (minutes: Minutes) => void;
+  updateEventSettings: (settings: EventSettings) => void;
+};
+
+type EventSettings = {
+  name: string;
+  lineDuration: Minutes;
+  stopsPerLine: number;
 };
 
 export const useProjectStore = create<ProjectState>()(
@@ -20,6 +27,14 @@ export const useProjectStore = create<ProjectState>()(
     setLineDuration: (minutes) =>
       set((state) => {
         if (state.project) state.project.settings.lineDuration = minutes;
+      }),
+    updateEventSettings: (settings) =>
+      set((state) => {
+        if (state.project) {
+          state.project.name = settings.name;
+          state.project.settings.lineDuration = settings.lineDuration;
+          state.project.settings.stopsPerLine = settings.stopsPerLine;
+        }
       }),
   })),
 );
