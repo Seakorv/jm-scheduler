@@ -2,8 +2,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-5);
-  background: var(--color-primary);
-  color: var(--color-tertiary);
+  background: var(--color-brand-1);
+  color: var(--color-brand-3);
 }
 
 .title {
@@ -19,12 +19,12 @@
 .tab {
   padding: var(--space-2) var(--space-4);
   text-decoration: none;
-  color: var(--color-tertiary);
+  color: var(--color-brand-3);
   border-bottom: 2px solid transparent;
 }
 
 .active {
-  border-bottom-color: var(--color-tertiary);
+  border-bottom-color: var(--color-brand-3);
   font-weight: 600;
 }
 

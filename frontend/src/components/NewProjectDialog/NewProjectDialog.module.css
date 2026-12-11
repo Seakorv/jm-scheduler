@@ -13,7 +13,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: var(--color-tertiary);
+  background: var(--color-brand-3);
   border-radius: var(--radius-md);
   width: min(90vw, 18rem);
   padding: var(--space-3);

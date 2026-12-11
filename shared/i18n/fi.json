@@ -19,10 +19,25 @@
     "noProject": "Luo uusi projekti tai avaa tiedosto",
     "date": "Päivämäärä: {{date}}",
     "settings": {
-      "name": "Projektin nimi:",
-      "lineDuration": "Linjan kesto:",
-      "stopsPerLine": "Pysäkkejä linjalla:",
-      "save": "Tallenna"
+      "name": "Projektin nimi",
+      "lineDuration": "Linjan kesto",
+      "stopsPerLine": "Pysäkkejä linjalla",
+      "defaultStay": "Oletuspysäkkiaika",
+      "stayMinSoft": "Pysäkkiajan minimi (suositus)",
+      "stayMaxSoft": "Pysäkkiajan maksimi (suositus)",
+      "roundingStep": "Matka-aikojen pyöristys",
+      "barGapTime": "Pisin sallittu tauko baarissa (min)",
+      "sameAreaMinTravel": "Saman alueen vähimmäismatka-aika",
+      "departureStep": "Linjojen lähtöporrastus (min)",
+      "barThresholds": {
+        "title": "Baarien ruuhkarajat (prosenteissa)",
+        "minor": "Lievä varoitus %",
+        "warning": "Varoitus %",
+        "block": "Esto %",
+        "simultaneousLeeway": "Sallittu päällekkäisyys, yhden linjan baari (min)"
+      },
+      "save": "Tallenna",
+      "advanced": "Lisäasetukset"
     }
   },
   "export": {
@@ -80,6 +95,9 @@
   "validation": {
     "required": "Pakollinen kenttä",
     "wholeNumber": "Anna kokonaisluku",
-    "atLeastOne": "Pitää olla vähintään yksi"
+    "atLeastOne": "Pitää olla vähintään yksi",
+    "nonZero": "Luku ei saa olla negatiivinen",
+    "percent": "Anna prosentteina (0-100)",
+    "multipleOfFive": "Pitää olla viidellä jaollinen"
   }
 }

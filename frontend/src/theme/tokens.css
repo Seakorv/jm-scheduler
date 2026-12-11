@@ -1,8 +1,10 @@
 :root {
   /* Colors */
-  --color-primary: #ff4804;
-  --color-secondary: #0068f5;
-  --color-tertiary: #ffffff;
+  --color-brand-1: #ff4804;
+  --color-brand-2: #0068f5;
+  --color-brand-3: #ffffff;
+  --color-brand-4: #ffe6d6;
+  --color-brand-5: #b5d2ff;
   --color-text: #1a1a1a;
   --color-muted: #6b7280;
 

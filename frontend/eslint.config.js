@@ -30,7 +30,25 @@ export default defineConfig([
     files: ["src/**/*.{ts,tsx}"],
     plugins: { i18next },
     rules: {
-      "i18next/no-literal-string": ["error", { mode: "jsx-only" }],
+      "i18next/no-literal-string": [
+        "error",
+        {
+          mode: "jsx-only",
+          "jsx-attributes": {
+            exclude: [
+              "className",
+              "styleName",
+              "style",
+              "type",
+              "key",
+              "id",
+              "width",
+              "height",
+              "slot",
+            ],
+          },
+        },
+      ],
     },
   },
 ]);

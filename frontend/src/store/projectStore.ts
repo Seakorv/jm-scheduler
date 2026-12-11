@@ -1,4 +1,4 @@
-import type { Minutes, Project } from "../model/generated";
+import type { Minutes, Project, Settings } from "../model/generated";
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 
@@ -12,8 +12,7 @@ type ProjectState = {
 
 type EventSettings = {
   name: string;
-  lineDuration: Minutes;
-  stopsPerLine: number;
+  settings: Partial<Settings>;
 };
 
 export const useProjectStore = create<ProjectState>()(
@@ -28,12 +27,11 @@ export const useProjectStore = create<ProjectState>()(
       set((state) => {
         if (state.project) state.project.settings.lineDuration = minutes;
       }),
-    updateEventSettings: (settings) =>
+    updateEventSettings: ({ name, settings }) =>
       set((state) => {
         if (state.project) {
-          state.project.name = settings.name;
-          state.project.settings.lineDuration = settings.lineDuration;
-          state.project.settings.stopsPerLine = settings.stopsPerLine;
+          state.project.name = name;
+          Object.assign(state.project.settings, settings);
         }
       }),
   })),

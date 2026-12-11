@@ -4,7 +4,7 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
-  background: var(--color-tertiary);
+  background: var(--color-brand-3);
   color: var(--color-text);
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.25);
 }
@@ -23,5 +23,5 @@
 }
 
 .close {
-  color: var(--color-primary);
+  color: var(--color-brand-1);
 }

@@ -54,8 +54,7 @@ describe("projectStore", () => {
     useProjectStore.getState().setLineDuration(240);
     useProjectStore.getState().updateEventSettings({
       name: "Uusi nimi",
-      lineDuration: 240,
-      stopsPerLine: 4,
+      settings: { lineDuration: 240, stopsPerLine: 4 },
     });
 
     expect(useProjectStore.getState().project).toBeNull();
@@ -93,8 +92,7 @@ describe("projectStore", () => {
 
     useProjectStore.getState().updateEventSettings({
       name: "Uusi nimi",
-      lineDuration: 240,
-      stopsPerLine: 4,
+      settings: { lineDuration: 240, stopsPerLine: 4 },
     });
 
     const project = currentProject();
@@ -109,8 +107,7 @@ describe("projectStore", () => {
 
     useProjectStore.getState().updateEventSettings({
       name: "Uusi nimi",
-      lineDuration: 240,
-      stopsPerLine: 4,
+      settings: { lineDuration: 240, stopsPerLine: 4 },
     });
     const after = currentProject();
 
