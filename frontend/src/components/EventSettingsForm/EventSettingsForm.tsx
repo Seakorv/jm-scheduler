@@ -1,5 +1,5 @@
 import type { Project } from "../../model/generated";
-import { useForm } from "react-hook-form";
+import { useForm, type FieldErrors } from "react-hook-form";
 import styles from "./EventSettingsForm.module.css";
 import { useTranslation } from "react-i18next";
 import { Button } from "../Button/Button";
@@ -14,6 +14,7 @@ import {
   DisclosurePanel,
 } from "react-aria-components";
 import { FormField } from "../FormField/FormField";
+import { useState } from "react";
 
 const positiveInt = z
   .number({ error: () => i18n.t("validation.wholeNumber") })
@@ -38,23 +39,37 @@ const eventSettingsSchema = z.object({
     .string()
     .trim()
     .min(1, { error: () => i18n.t("validation.required") }),
-  settings: z.object({
-    lineDuration: positiveInt,
-    stopsPerLine: positiveInt,
-    defaultStay: positiveInt,
-    stayMinSoft: nonNegativeInt,
-    stayMaxSoft: nonNegativeInt,
-    roundingStep: positiveInt,
-    barGapTime: nonNegativeInt,
-    sameAreaMinTravel: nonNegativeInt,
-    departureStep,
-    barThresholds: z.object({
-      minor: percent,
-      warning: percent,
-      block: percent,
-      simultaneousLeeway: nonNegativeInt,
+  settings: z
+    .object({
+      lineDuration: positiveInt,
+      stopsPerLine: positiveInt,
+      defaultStay: positiveInt,
+      stayMinSoft: nonNegativeInt,
+      stayMaxSoft: nonNegativeInt,
+      roundingStep: positiveInt,
+      barGapTime: nonNegativeInt,
+      sameAreaMinTravel: nonNegativeInt,
+      departureStep,
+      barThresholds: z
+        .object({
+          minor: percent,
+          warning: percent,
+          block: percent,
+          simultaneousLeeway: nonNegativeInt,
+        })
+        .refine((thresholds) => thresholds.minor <= thresholds.warning, {
+          error: () => i18n.t("validation.thresholds.minorBigger"),
+          path: ["warning"],
+        })
+        .refine((thresholds) => thresholds.warning <= thresholds.block, {
+          error: () => i18n.t("validation.thresholds.warningBigger"),
+          path: ["block"],
+        }),
+    })
+    .refine((settings) => settings.stayMinSoft <= settings.stayMaxSoft, {
+      error: () => i18n.t("validation.minSoftBigger"),
+      path: ["stayMaxSoft"],
     }),
-  }),
 });
 
 type EventFormValues = z.infer<typeof eventSettingsSchema>;
@@ -63,6 +78,7 @@ type EventSettingsFormProps = { project: Project };
 export function EventSettingsForm({ project }: EventSettingsFormProps) {
   const { t } = useTranslation();
   const updateEventSettings = useProjectStore((s) => s.updateEventSettings);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
 
   const {
     register,
@@ -80,10 +96,18 @@ export function EventSettingsForm({ project }: EventSettingsFormProps) {
     updateEventSettings(data);
   }
 
+  function onInvalid(formErrors: FieldErrors<EventFormValues>) {
+    const hasAdvancedError = Object.keys(formErrors.settings ?? {}).some(
+      (key) => key !== "lineDuration" && key !== "stopsPerLine",
+    );
+
+    if (hasAdvancedError) setAdvancedOpen(true);
+  }
+
   return (
     <form
       className={styles.form}
-      onSubmit={(e) => void handleSubmit(onValid)(e)}
+      onSubmit={(e) => void handleSubmit(onValid, onInvalid)(e)}
       noValidate
     >
       <FormField label={t("event.settings.name")} error={errors.name?.message}>
@@ -107,7 +131,11 @@ export function EventSettingsForm({ project }: EventSettingsFormProps) {
           {...register("settings.stopsPerLine", { valueAsNumber: true })}
         />
       </FormField>
-      <Disclosure className={styles.advanced}>
+      <Disclosure
+        className={styles.advanced}
+        isExpanded={advancedOpen}
+        onExpandedChange={setAdvancedOpen}
+      >
         <Heading level={3}>
           <AriaButton slot="trigger" className={styles.trigger}>
             {t("event.settings.advanced")}
@@ -233,7 +261,7 @@ export function EventSettingsForm({ project }: EventSettingsFormProps) {
           </fieldset>
         </DisclosurePanel>
       </Disclosure>
-      <Button type="submit">{t("event.settings.save")}</Button>
+      <Button type="submit">{t("event.settings.update")}</Button>
     </form>
   );
 }

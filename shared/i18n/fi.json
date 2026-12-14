@@ -36,7 +36,7 @@
         "block": "Esto %",
         "simultaneousLeeway": "Sallittu päällekkäisyys, yhden linjan baari (min)"
       },
-      "save": "Tallenna",
+      "update": "Päivitä asetukset",
       "advanced": "Lisäasetukset"
     }
   },
@@ -98,6 +98,11 @@
     "atLeastOne": "Pitää olla vähintään yksi",
     "nonZero": "Luku ei saa olla negatiivinen",
     "percent": "Anna prosentteina (0-100)",
-    "multipleOfFive": "Pitää olla viidellä jaollinen"
+    "multipleOfFive": "Pitää olla viidellä jaollinen",
+    "minSoftBigger": "Pysäkkiajan minimi ei voi olla isompi kuin maksimi",
+    "thresholds": {
+      "minorBigger": "Varoitus ei saa olla pienempi kuin lievä varoitus (%)",
+      "warningBigger": "Esto ei saa olla pienempi kuin varoitus (%)"
+    }
   }
 }
