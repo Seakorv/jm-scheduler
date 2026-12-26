@@ -1,4 +1,4 @@
-use crate::{LocationKind, Project};
+use crate::{LocationKind, Project, TooManyLinesThresholds};
 use std::collections::HashSet;
 use std::hash::Hash;
 use thiserror::Error;
@@ -37,6 +37,7 @@ pub fn validate_project(project: &Project) -> Vec<ValidationIssue> {
     check_text_fields(project, &mut issues);
     check_settings(project, &mut issues);
     check_duplicates(project, &mut issues);
+    check_bar_thresholds(project, &mut issues);
     issues
 }
 
@@ -129,6 +130,55 @@ fn check_settings(project: &Project, issues: &mut Vec<ValidationIssue>) {
         issues.push(ValidationIssue::Field(String::from(
             "stops per line is zero",
         )));
+    }
+    if project.settings.default_stay.amount() == 0 {
+        issues.push(ValidationIssue::Field(String::from("default stay is zero")));
+    }
+    if project.settings.rounding_step.amount() == 0 {
+        issues.push(ValidationIssue::Field(String::from(
+            "rounding step is zero",
+        )));
+    }
+    if project.settings.departure_step.amount() == 0 {
+        issues.push(ValidationIssue::Field(String::from(
+            "departure step is zero",
+        )));
+    }
+    if !project.settings.departure_step.amount().is_multiple_of(5) {
+        issues.push(ValidationIssue::Field(String::from(
+            "departure step must be multiple of five",
+        )));
+    }
+    check_thresholds(&project.settings.bar_thresholds, issues);
+}
+
+fn check_thresholds(thresholds: &TooManyLinesThresholds, issues: &mut Vec<ValidationIssue>) {
+    if thresholds.minor > thresholds.warning {
+        issues.push(ValidationIssue::Field(String::from(
+            "minor can't be larger than warning",
+        )));
+    }
+    if thresholds.warning > thresholds.block {
+        issues.push(ValidationIssue::Field(String::from(
+            "warning can't be larger than block",
+        )));
+    }
+    if thresholds.block > 100 {
+        issues.push(ValidationIssue::Field(String::from(
+            "block can't be over 100",
+        )));
+    }
+}
+
+fn check_bar_thresholds(project: &Project, issues: &mut Vec<ValidationIssue>) {
+    for bar in project.bars() {
+        if let LocationKind::Bar {
+            overload: Some(overload),
+            ..
+        } = bar.kind
+        {
+            check_thresholds(&overload, issues);
+        }
     }
 }
 
@@ -388,5 +438,103 @@ mod tests {
         project.settings.stops_per_line = 0;
 
         assert!(has_field_issue(&project));
+    }
+
+    // Claude generated tests (7.2)
+    fn thresholds(minor: u32, warning: u32, block: u32) -> TooManyLinesThresholds {
+        TooManyLinesThresholds {
+            minor,
+            warning,
+            block,
+            ..TooManyLinesThresholds::default()
+        }
+    }
+
+    /// The valid project, with its only bar using its own thresholds.
+    fn project_with_bar_thresholds(own: TooManyLinesThresholds) -> Project {
+        let mut project = valid_project();
+        let LocationKind::Bar { overload, .. } = &mut project.locations[2].kind else {
+            panic!("location 2 should be the bar");
+        };
+        *overload = Some(own);
+        project
+    }
+
+    #[test]
+    fn zero_default_stay() {
+        let mut project = valid_project();
+        project.settings.default_stay = Minutes::new(0);
+
+        assert!(has_field_issue(&project));
+    }
+
+    #[test]
+    fn zero_rounding_step() {
+        let mut project = valid_project();
+        project.settings.rounding_step = Minutes::new(0);
+
+        assert!(has_field_issue(&project));
+    }
+
+    #[test]
+    fn zero_departure_step() {
+        let mut project = valid_project();
+        project.settings.departure_step = Minutes::new(0);
+
+        assert!(has_field_issue(&project));
+    }
+
+    #[test]
+    fn departure_step_not_a_multiple_of_five() {
+        let mut project = valid_project();
+        project.settings.departure_step = Minutes::new(7);
+
+        assert!(has_field_issue(&project));
+    }
+
+    #[test]
+    fn minor_threshold_above_warning() {
+        let mut project = valid_project();
+        project.settings.bar_thresholds = thresholds(15, 10, 50);
+
+        assert!(has_field_issue(&project));
+    }
+
+    #[test]
+    fn warning_threshold_above_block() {
+        let mut project = valid_project();
+        project.settings.bar_thresholds = thresholds(5, 60, 50);
+
+        assert!(has_field_issue(&project));
+    }
+
+    #[test]
+    fn block_threshold_above_hundred() {
+        let mut project = valid_project();
+        project.settings.bar_thresholds = thresholds(5, 10, 101);
+
+        assert!(has_field_issue(&project));
+    }
+
+    #[test]
+    fn equal_thresholds_up_to_hundred_are_valid() {
+        let mut project = valid_project();
+        project.settings.bar_thresholds = thresholds(100, 100, 100);
+
+        assert_eq!(validate_project(&project), vec![]);
+    }
+
+    #[test]
+    fn bar_with_bad_own_thresholds() {
+        let project = project_with_bar_thresholds(thresholds(15, 10, 50));
+
+        assert!(has_field_issue(&project));
+    }
+
+    #[test]
+    fn bar_with_valid_own_thresholds() {
+        let project = project_with_bar_thresholds(thresholds(10, 20, 80));
+
+        assert_eq!(validate_project(&project), vec![]);
     }
 }
