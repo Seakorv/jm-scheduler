@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import example from "../../../examples/2026.jvms.json";
 import type { Project } from "../model/generated";
+import { findLocation } from "../utils/findLocation";
 import { useProjectStore } from "./projectStore";
 
 /** A fresh copy each time, so no test can affect another through the shared JSON import. */
@@ -56,6 +57,9 @@ describe("projectStore", () => {
       name: "Uusi nimi",
       settings: { lineDuration: 240, stopsPerLine: 4 },
     });
+    useProjectStore
+      .getState()
+      .updateLocation("some-id", { name: "Uusi", address: "Uusikatu 1" });
 
     expect(useProjectStore.getState().project).toBeNull();
   });
@@ -119,5 +123,47 @@ describe("projectStore", () => {
     expect(before.name).not.toBe("Uusi nimi");
     expect(before.settings.lineDuration).toBe(300);
     expect(after.lines).toBe(before.lines);
+  });
+
+  it("updateLocation changes the name and address of the given location", () => {
+    useProjectStore.getState().setProject(exampleProject());
+    const { startLocationId } = currentProject();
+
+    useProjectStore.getState().updateLocation(startLocationId, {
+      name: "Uusi lähtö",
+      address: "Uusikatu 1, 40100 Jyväskylä",
+    });
+
+    const start = findLocation(currentProject(), startLocationId);
+    expect(start?.name).toBe("Uusi lähtö");
+    expect(start?.address).toBe("Uusikatu 1, 40100 Jyväskylä");
+  });
+
+  it("updateLocation leaves everything else unchanged", () => {
+    useProjectStore.getState().setProject(exampleProject());
+    const before = currentProject();
+    const details = { name: "Uusi lähtö", address: "Uusikatu 1" };
+
+    useProjectStore.getState().updateLocation(before.startLocationId, details);
+
+    expect(currentProject()).toEqual({
+      ...before,
+      locations: before.locations.map((location) =>
+        location.id === before.startLocationId
+          ? { ...location, ...details }
+          : location,
+      ),
+    });
+  });
+
+  it("updateLocation does nothing with an unknown id", () => {
+    useProjectStore.getState().setProject(exampleProject());
+    const before = currentProject();
+
+    useProjectStore
+      .getState()
+      .updateLocation("unknown-id", { name: "Uusi", address: "Uusikatu 1" });
+
+    expect(currentProject()).toEqual(before);
   });
 });

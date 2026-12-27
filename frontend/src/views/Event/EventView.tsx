@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next";
 import { useProjectStore } from "../../store/projectStore";
 import { formatEventDate } from "../../utils/formatEventDate";
 import { EventSettingsForm } from "../../components/EventSettingsForm/EventSettingsForm";
+import { LocationForm } from "../../components/LocationForm/LocationForm";
+import { findLocation } from "../../utils/findLocation";
 
 export function EventView() {
   const { t } = useTranslation();
@@ -16,11 +18,16 @@ export function EventView() {
     );
   }
 
+  const start = findLocation(project, project.startLocationId);
+  const end = findLocation(project, project.endLocationId);
+
   return (
     <div>
       <h2>{t("event.title")}</h2>
       <p>{t("event.date", { date: formatEventDate(project.eventDate) })}</p>
       <EventSettingsForm project={project}></EventSettingsForm>
+      {start && <LocationForm title={t("location.start")} location={start} />}
+      {end && <LocationForm title={t("location.end")} location={end} />}
     </div>
   );
 }

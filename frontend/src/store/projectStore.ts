@@ -1,6 +1,13 @@
-import type { Minutes, Project, Settings } from "../model/generated";
+import type {
+  Location,
+  LocationId,
+  Minutes,
+  Project,
+  Settings,
+} from "../model/generated";
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
+import { findLocation } from "../utils/findLocation";
 
 type ProjectState = {
   project: Project | null;
@@ -8,6 +15,10 @@ type ProjectState = {
   setName: (name: string) => void;
   setLineDuration: (minutes: Minutes) => void;
   updateEventSettings: (settings: EventSettings) => void;
+  updateLocation: (
+    id: LocationId,
+    details: Pick<Location, "name" | "address">,
+  ) => void;
 };
 
 type EventSettings = {
@@ -32,6 +43,16 @@ export const useProjectStore = create<ProjectState>()(
         if (state.project) {
           state.project.name = name;
           Object.assign(state.project.settings, settings);
+        }
+      }),
+    updateLocation: (id, details) =>
+      set((state) => {
+        if (state.project) {
+          const location = findLocation(state.project, id);
+          if (location) {
+            location.name = details.name;
+            location.address = details.address;
+          }
         }
       }),
   })),

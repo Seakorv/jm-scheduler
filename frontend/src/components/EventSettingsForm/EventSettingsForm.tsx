@@ -15,6 +15,7 @@ import {
 } from "react-aria-components";
 import { FormField } from "../FormField/FormField";
 import { useState } from "react";
+import { requiredText } from "../../utils/schemas";
 
 const positiveInt = z
   .number({ error: () => i18n.t("validation.wholeNumber") })
@@ -35,10 +36,7 @@ const departureStep = positiveInt.multipleOf(5, {
 });
 
 const eventSettingsSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1, { error: () => i18n.t("validation.required") }),
+  name: requiredText,
   settings: z
     .object({
       lineDuration: positiveInt,

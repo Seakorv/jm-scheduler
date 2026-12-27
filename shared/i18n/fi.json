@@ -104,5 +104,12 @@
       "minorBigger": "Varoitus ei saa olla pienempi kuin lievä varoitus (%)",
       "warningBigger": "Esto ei saa olla pienempi kuin varoitus (%)"
     }
+  },
+  "location": {
+    "start": "Lähtöpaikka",
+    "end": "Päätepysäkki",
+    "name": "Nimi",
+    "address": "Osoite",
+    "update": "Päivitä osoite"
   }
 }
