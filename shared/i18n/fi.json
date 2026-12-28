@@ -111,5 +111,11 @@
     "name": "Nimi",
     "address": "Osoite",
     "update": "Päivitä osoite"
+  },
+  "area": {
+    "heading": "Alueet",
+    "noAreas": "Alueita ei ole",
+    "label": "Syötä alueen nimi",
+    "update": "Lisää alue"
   }
 }

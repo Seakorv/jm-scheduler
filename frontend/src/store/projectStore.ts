@@ -8,6 +8,7 @@ import type {
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 import { findLocation } from "../utils/findLocation";
+import { v7 } from "uuid";
 
 type ProjectState = {
   project: Project | null;
@@ -19,6 +20,7 @@ type ProjectState = {
     id: LocationId,
     details: Pick<Location, "name" | "address">,
   ) => void;
+  addArea: (name: string) => void;
 };
 
 type EventSettings = {
@@ -53,6 +55,12 @@ export const useProjectStore = create<ProjectState>()(
             location.name = details.name;
             location.address = details.address;
           }
+        }
+      }),
+    addArea: (name) =>
+      set((state) => {
+        if (state.project) {
+          state.project.areas.push({ id: v7(), name });
         }
       }),
   })),
