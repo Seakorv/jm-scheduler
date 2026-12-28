@@ -1,4 +1,5 @@
 import type {
+  AreaId,
   Location,
   LocationId,
   Minutes,
@@ -21,6 +22,8 @@ type ProjectState = {
     details: Pick<Location, "name" | "address">,
   ) => void;
   addArea: (name: string) => void;
+  renameArea: (id: AreaId, name: string) => void;
+  deleteArea: (id: AreaId) => void;
 };
 
 type EventSettings = {
@@ -61,6 +64,25 @@ export const useProjectStore = create<ProjectState>()(
       set((state) => {
         if (state.project) {
           state.project.areas.push({ id: v7(), name });
+        }
+      }),
+    renameArea: (id, name) =>
+      set((state) => {
+        if (state.project) {
+          const currentArea = state.project.areas.find(
+            (area) => area.id === id,
+          );
+          if (currentArea) {
+            currentArea.name = name;
+          }
+        }
+      }),
+    deleteArea: (id) =>
+      set((state) => {
+        if (state.project) {
+          state.project.areas = state.project.areas.filter(
+            (area) => area.id !== id,
+          );
         }
       }),
   })),

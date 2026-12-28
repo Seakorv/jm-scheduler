@@ -1,7 +1,8 @@
 // Claude generated tests
+import { version } from "uuid";
 import { beforeEach, describe, expect, it } from "vitest";
 import example from "../../../examples/2026.jvms.json";
-import type { Project } from "../model/generated";
+import type { Area, Project } from "../model/generated";
 import { findLocation } from "../utils/findLocation";
 import { useProjectStore } from "./projectStore";
 
@@ -15,6 +16,13 @@ function currentProject(): Project {
   const { project } = useProjectStore.getState();
   if (!project) throw new Error("store has no project");
   return project;
+}
+
+/** The area with this name, failing the test if there is none. */
+function findArea(project: Project, name: string): Area {
+  const area = project.areas.find((area) => area.name === name);
+  if (!area) throw new Error(`no area named ${name}`);
+  return area;
 }
 
 beforeEach(() => {
@@ -60,6 +68,9 @@ describe("projectStore", () => {
     useProjectStore
       .getState()
       .updateLocation("some-id", { name: "Uusi", address: "Uusikatu 1" });
+    useProjectStore.getState().addArea("Uusi alue");
+    useProjectStore.getState().renameArea("some-id", "Uusi alue");
+    useProjectStore.getState().deleteArea("some-id");
 
     expect(useProjectStore.getState().project).toBeNull();
   });
@@ -163,6 +174,76 @@ describe("projectStore", () => {
     useProjectStore
       .getState()
       .updateLocation("unknown-id", { name: "Uusi", address: "Uusikatu 1" });
+
+    expect(currentProject()).toEqual(before);
+  });
+
+  it("addArea adds the area to the end and keeps the old ones", () => {
+    useProjectStore.getState().setProject(exampleProject());
+    const before = currentProject();
+
+    useProjectStore.getState().addArea("Uusi alue");
+
+    const { areas } = currentProject();
+    expect(areas.slice(0, -1)).toEqual(before.areas);
+    expect(areas.at(-1)?.name).toBe("Uusi alue");
+  });
+
+  it("addArea gives every area its own version 7 id", () => {
+    useProjectStore.getState().setProject({ ...exampleProject(), areas: [] });
+
+    useProjectStore.getState().addArea("Eka");
+    useProjectStore.getState().addArea("Toka");
+
+    const ids = currentProject().areas.map((area) => area.id);
+    expect(ids).toHaveLength(2);
+    expect(ids[0]).not.toBe(ids[1]);
+    expect(ids.map((id) => version(id))).toEqual([7, 7]);
+  });
+
+  it("renameArea changes only the name of the given area", () => {
+    useProjectStore.getState().setProject(exampleProject());
+    const before = currentProject();
+    const { id } = findArea(before, "Kuokkala");
+
+    useProjectStore.getState().renameArea(id, "Uusi nimi");
+
+    expect(currentProject()).toEqual({
+      ...before,
+      areas: before.areas.map((area) =>
+        area.id === id ? { id, name: "Uusi nimi" } : area,
+      ),
+    });
+  });
+
+  it("renameArea does nothing with an unknown id", () => {
+    useProjectStore.getState().setProject(exampleProject());
+    const before = currentProject();
+
+    useProjectStore.getState().renameArea("unknown-id", "Uusi nimi");
+
+    expect(currentProject()).toEqual(before);
+  });
+
+  it("deleteArea removes only the given area", () => {
+    useProjectStore.getState().setProject(exampleProject());
+    const before = currentProject();
+    const { id } = findArea(before, "Kuokkala");
+
+    useProjectStore.getState().deleteArea(id);
+
+    expect(currentProject()).toEqual({
+      ...before,
+      areas: before.areas.filter((area) => area.id !== id),
+    });
+    expect(currentProject().areas).toHaveLength(before.areas.length - 1);
+  });
+
+  it("deleteArea does nothing with an unknown id", () => {
+    useProjectStore.getState().setProject(exampleProject());
+    const before = currentProject();
+
+    useProjectStore.getState().deleteArea("unknown-id");
 
     expect(currentProject()).toEqual(before);
   });

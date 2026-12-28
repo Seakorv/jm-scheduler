@@ -116,6 +116,12 @@
     "heading": "Alueet",
     "noAreas": "Alueita ei ole",
     "label": "Syötä alueen nimi",
-    "update": "Lisää alue"
+    "add": "Lisää alue",
+    "edit": "Muokkaa",
+    "cancel": "Peruuta",
+    "update": "Päivitä",
+    "delete": "Poista",
+    "inUse": "Alueella on baareja: {{names}}",
+    "nameTaken": "Alueen nimi on jo käytössä"
   }
 }

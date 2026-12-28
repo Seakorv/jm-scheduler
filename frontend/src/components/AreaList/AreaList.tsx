@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { Project } from "../../model/generated";
 import { AddAreaForm } from "./AddAreaForm";
+import { AreaRow } from "./AreaRow";
 
 type AreaListProps = {
   project: Project;
@@ -22,7 +23,7 @@ export function AreaList({ project }: AreaListProps) {
       ) : (
         <ul>
           {sortedAreas.map((area) => (
-            <li key={area.id}>{area.name}</li>
+            <AreaRow key={area.id} area={area} />
           ))}
         </ul>
       )}

@@ -1,5 +1,3 @@
-import { z } from "zod";
-import { requiredText } from "../../utils/schemas";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -7,19 +5,17 @@ import { FormField } from "../FormField/FormField";
 import styles from "./AreaList.module.css";
 import { useProjectStore } from "../../store/projectStore";
 import { Button } from "../Button/Button";
-
-const areaFormSchema = z.object({
-  name: requiredText,
-});
-
-type AreaFormValues = z.infer<typeof areaFormSchema>;
+import { areaFormSchema, type AreaFormValues } from "./areaFormSchema";
+import { isAreaNameTaken } from "../../utils/isAreaNameTaken";
 
 export function AddAreaForm() {
   const { t } = useTranslation();
   const addArea = useProjectStore((s) => s.addArea);
+  const project = useProjectStore((s) => s.project);
 
   const {
     register,
+    setError,
     reset,
     handleSubmit,
     formState: { errors },
@@ -29,6 +25,10 @@ export function AddAreaForm() {
   });
 
   function onValid(data: AreaFormValues) {
+    if (project && isAreaNameTaken(project, data.name)) {
+      setError("name", { message: t("area.nameTaken") });
+      return;
+    }
     addArea(data.name);
     reset();
   }
@@ -43,7 +43,7 @@ export function AddAreaForm() {
         <FormField label={t("area.label")} error={errors.name?.message}>
           <input {...register("name")} />
         </FormField>
-        <Button type="submit">{t("area.update")}</Button>
+        <Button type="submit">{t("area.add")}</Button>
       </fieldset>
     </form>
   );

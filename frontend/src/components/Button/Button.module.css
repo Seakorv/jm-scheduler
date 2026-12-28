@@ -7,6 +7,11 @@
   font-weight: 600;
 }
 
+.small {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
 .button:disabled {
   opacity: 0.5;
   background: var(--color-muted);
