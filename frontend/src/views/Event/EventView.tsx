@@ -5,6 +5,7 @@ import { EventSettingsForm } from "../../components/EventSettingsForm/EventSetti
 import { LocationForm } from "../../components/LocationForm/LocationForm";
 import { findLocation } from "../../utils/findLocation";
 import { AreaList } from "../../components/AreaList/AreaList";
+import { BarsTable } from "../../components/BarsTable/BarsTable";
 
 export function EventView() {
   const { t } = useTranslation();
@@ -29,7 +30,8 @@ export function EventView() {
       <EventSettingsForm project={project}></EventSettingsForm>
       {start && <LocationForm title={t("location.start")} location={start} />}
       {end && <LocationForm title={t("location.end")} location={end} />}
-      <AreaList project={project}></AreaList>
+      <AreaList project={project} />
+      <BarsTable project={project} />
     </div>
   );
 }

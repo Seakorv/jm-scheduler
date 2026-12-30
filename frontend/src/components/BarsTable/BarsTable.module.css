@@ -1,0 +1,67 @@
+.section {
+  width: fit-content;
+}
+
+.section h2 {
+  width: fit-content;
+  margin-inline: auto;
+  border: 5px solid var(--color-brand-5);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-brand-4);
+}
+
+.table {
+  border-collapse: collapse;
+  font: inherit;
+  color: inherit;
+  border: 3px solid var(--color-brand-2);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--color-slight);
+}
+
+.table th + th,
+.table td + td {
+  border-left: 1px solid var(--color-slight);
+}
+
+.table th {
+  text-align: center;
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--color-brand-4);
+}
+
+.table tbody tr:nth-child(odd) {
+  background: var(--color-brand-5);
+}
+
+.sortButton {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0%;
+  font: inherit;
+  color: inherit;
+}
+
+.sortButton::after {
+  content: "\25B2";
+  display: inline-block;
+  margin-left: var(--space-1);
+  visibility: hidden;
+}
+
+th[aria-sort] .sortButton::after {
+  visibility: visible;
+}
+
+th[aria-sort="descending"] .sortButton::after {
+  transform: rotate(180deg);
+}

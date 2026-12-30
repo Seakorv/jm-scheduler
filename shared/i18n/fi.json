@@ -123,5 +123,13 @@
     "delete": "Poista",
     "inUse": "Alueella on baareja: {{names}}",
     "nameTaken": "Alueen nimi on jo käytössä"
-  }
+  },
+  "barTable": {
+    "header": "Baarit",
+    "name": "Nimi",
+    "address": "Osoite",
+    "area": "Alue",
+    "capacity": "Kapasiteetti",
+    "notes": "Huomiot"
+  }	
 }
